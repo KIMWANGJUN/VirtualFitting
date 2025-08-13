@@ -34,7 +34,16 @@
 import axios from "axios"
 
 // API 기본 설정
-const API_URL = "http://localhost:8000"
+const getApiUrl = () => {
+  if (typeof window !== 'undefined' &&
+      (window.location.hostname.includes('github.dev') || window.location.hostname.includes('app.github.dev'))
+  ) {
+    return 'https://turbo-space-memory-j4qqpwq9gvwcj75-8000.app.github.dev';
+  }
+  return process.env.REACT_APP_API_URL || "http://localhost:8000";
+};
+const API_URL = getApiUrl();
+console.log('Using API_URL:', API_URL);
 
 // axios 인스턴스 생성
 const api = axios.create({

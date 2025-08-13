@@ -49,7 +49,7 @@ class TaskQueue:
             logger.error(f"작업 큐 추가 실패: {e}")
             return None
     
-    def dequeue_task(self, timeout: int = 10) -> Optional[Dict[str, Any]]:
+    def dequeue_task(self, timeout: int = 30) -> Optional[Dict[str, Any]]:  # 10 → 30초로 증가
         """큐에서 작업 가져오기 (블로킹)"""
         redis_client = redis_manager.get_client()
         if not redis_client:
@@ -72,6 +72,10 @@ class TaskQueue:
             
         except Exception as e:
             logger.error(f"작업 큐에서 가져오기 실패: {e}")
+            # Redis 연결 문제인 경우 재연결 시도
+            if "timeout" in str(e).lower() or "connection" in str(e).lower():
+                logger.info("Redis 연결 문제로 재연결 시도...")
+                redis_manager.reconnect()
             return None
     
     def update_task_status(self, task_id: str, status: str, result_data: Optional[Dict] = None):

@@ -56,7 +56,8 @@ origins = [
     "http://localhost:3000",    # React 프론트엔드
     "http://localhost:5173",    # Vite 사용 시
     "http://127.0.0.1:3000",
-    "http://127.0.0.1:5173"
+    "http://127.0.0.1:5173",
+    "https://turbo-space-memory-j4qqpwq9gvwcj75-3000.app.github.dev"
 ]
 
 app.add_middleware(
